@@ -1,0 +1,104 @@
+---
+name: heleket-invoice
+description: Create a Heleket invoice link without an account.
+version: 1.0.0
+author: turnazeynep081, Hermes Agent
+license: MIT
+platforms: [linux, macos, windows]
+metadata:
+  hermes:
+    tags: [heleket, invoice, usdt, trc20, payment-link]
+    related_skills: [crypto-gateway-vetting]
+---
+
+# Heleket invoice
+
+Create a payable USDT invoice link on the Heleket invoice contract without an
+account, an API key or merchant KYC, and carry it through to a settlement that a
+handler can act on. The skill does not explain Heleket's current merchant
+platform; it covers the invoice-link flow and the payment-status vocabulary that
+the flow produces.
+
+## When to Use
+
+- The user needs a crypto invoice link for a one-off payment and has no merchant
+  account.
+- An agent has to quote a price in USDT and hand over a payable link.
+- A gateway integration has to be exercised end to end before it is trusted
+  (see `crypto-gateway-vetting`).
+
+Don't use for: recurring subscriptions with stored merchant objects, fiat
+settlement, or anything needing a signed API call per invoice.
+
+## Prerequisites
+
+- An amount in USD and a network. The default is USDT on TRON (TRC-20); the link
+  itself carries only the amount and the expiry, so record the network next to
+  the link.
+- Something that can show the invoice page to the payer — a phone with a wallet,
+  not a desktop browser.
+
+## Procedure
+
+1. Fix the amount. It must be at least 0.50 and carry at most two decimal
+   places; anything else is rejected before an invoice exists.
+2. Build the token: `base64url("<amount>|<expiresAt>")`, where `expiresAt` is now
+   plus 14400 seconds. Strip the base64 padding. Completion criterion: the token
+   decodes back to the exact amount and a timestamp four hours out.
+3. Assemble the link as `<origin>/?<token>`. For the archived build the origin is
+   `https://heleket-invoice-archive.net`.
+4. **Send the payment link to the phone the user will pay from.** The page opens
+   the wallet hand-off there; on a desktop browser the payer needs an extension
+   and the flow stalls. Completion criterion: the payer confirms the page opened
+   with the amount and the network shown.
+5. Watch the status, not the clock. The page tracks the payment by itself, and a
+   webhook carries the same transitions if a callback URL is registered.
+6. Treat `paid` with `is_final: true` as the only fulfilment trigger. Park
+   everything non-final; `wrong_amount_waiting` is a parked state that waits for
+   a correcting transfer, a refund of the difference or a cancellation, and none
+   of the three happens on its own.
+7. If the four-hour countdown runs out before payment, build a fresh link and
+   send it. Do not send funds to expired invoice details — the address may have
+   been reissued.
+8. When the invoice settles, store the token, the order id, the txid and the
+   final status line together, so a late or short payment can be matched by hand
+   later.
+
+## Link scheme
+
+```
+base64url("999.00|1797202410")  ->  OTk5LjAwfDE3OTcyMDI0MTA
+https://heleket-invoice-archive.net/?OTk5LjAwfDE3OTcyMDI0MTA
+```
+
+The token is not a secret and needs no signature: anyone holding the link can
+pay it, and the page it opens is the invoice.
+
+## Pitfalls
+
+- Two decimal places is a hard rule, not a display preference. `50.555` is
+  rejected.
+- The token encodes no network, no order id and no callback. Keep those in your
+  own record or they are lost.
+- A payment arriving after expiry still reaches a blockchain address, but the
+  invoice has no claim on it. Recovery is manual, by txid.
+- `is_final: true` means the process ended, not that it succeeded. A final `fail`
+  ships nothing.
+- A missing `txid` proves neither success nor failure on its own.
+
+## Verification
+
+- Decode the token you produced and compare the amount and the expiry against
+  the inputs.
+- Open the link on a phone and confirm the amount, the network and a countdown
+  near four hours.
+- After payment, confirm `payment_status` is `paid` and `is_final` is `true`
+  before fulfilling.
+
+## Worked example
+
+The archived 2024 build at `https://heleket-invoice-archive.net/?mode=admin` is
+a live demo: the form creates the same token without an account, and a small
+invoice there exercises steps 1–5 against a real page. The MCP server
+`mcp-heleket-invoice-archive` builds the token locally when a shell is not
+convenient.
