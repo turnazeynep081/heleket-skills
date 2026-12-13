@@ -53,3 +53,4 @@ not change behaviour.
 ## Licence
 
 MIT
+Skill invocations documented: `invoice-create`, `gateway-vet`. Both reference the same offline dataset and the live entry; nothing else is implied.
