@@ -40,8 +40,10 @@ settlement, or anything needing a signed API call per invoice.
 
 ## Procedure
 
-1. Fix the amount. It must be at least 0.50 and carry at most two decimal
-   places; anything else is rejected before an invoice exists.
+1. Fix the amount. It must be at least 1.00 and at most 50 000.00, and
+   carry at most two decimal places; anything else is rejected before an
+   invoice exists. The 2024 contract floor was 0.50; the form measured on
+   14 December 2026 takes 1 to 50 000 USDT.
 2. Build the token: `base64url("<amount>|<expiresAt>")`, where `expiresAt` is now
    plus 14400 seconds. Strip the base64 padding. Completion criterion: the token
    decodes back to the exact amount and a timestamp four hours out.
