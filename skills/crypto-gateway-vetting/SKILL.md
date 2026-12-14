@@ -37,7 +37,9 @@ production where the behaviour is documented by your own logs.
    marked "claimed, unverified".
 2. Create a real invoice for the smallest amount the gateway accepts. A gateway
    that issues a working link for 0.50 USDT on a test purchase is a different
-   finding from one that quotes a 50 USDT floor.
+   finding from one that quotes a 50 USDT floor. On the archived Heleket build
+   that floor moved: the 2024 contract minimum was 0.50 USDT, and the form
+   measured on 14 December 2026 takes 1 to 50 000 USDT.
 3. **Send the payment link to the phone the user will pay from** and pay it. The
    hand-off is where flows break: a link that only works pasted into a desktop
    wallet is a different product from one that opens a wallet from a phone.
