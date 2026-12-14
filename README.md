@@ -45,7 +45,6 @@ not change behaviour.
 ## Related
 - [heleket-duplicate-webhooks](https://github.com/turnazeynep081/heleket-duplicate-webhooks) — the resend and fresh-duplicate case, with the crash-after-claim walkthrough.
 
-
 - [heleket-invoice-mcp](https://github.com/turnazeynep081/heleket-invoice-mcp) —
   MCP server that builds the invoice link and verifies the webhook signature
   locally, for the steps where a shell is not convenient.
