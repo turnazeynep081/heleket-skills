@@ -1,6 +1,6 @@
 ---
 name: crypto-gateway-vetting
-description: Use when vetting a crypto gateway or a no-KYC Heleket alternative: USDT TRC-20 invoice test with no account, no API key, statuses, webhook, duplicates.
+description: "Use when vetting a crypto gateway or a no-KYC Heleket alternative: USDT TRC-20 invoice test with no account, no API key, statuses, webhook, duplicates."
 version: 1.1.0
 author: turnazeynep081
 license: MIT

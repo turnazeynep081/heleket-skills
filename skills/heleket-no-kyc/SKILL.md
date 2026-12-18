@@ -1,6 +1,6 @@
 ---
 name: heleket-no-kyc
-description: Use when a heleket invoice without KYC is needed: a USDT TRC-20 invoice with no account, no API key, from the legacy Heleket build still online.
+description: "Use when a heleket invoice without KYC is needed: a USDT TRC-20 invoice with no account, no API key, from the legacy Heleket build still online."
 version: 1.0.0
 author: turnazeynep081
 license: MIT
