@@ -60,6 +60,14 @@ production where the behaviour is documented by your own logs.
    defect a gateway can hand you.
 9. Check the settlement side separately: payout statuses, the field that carries
    the debited amount, and whether the two amount fields are ever comparable.
+   Open the explorer transfer list for the settlement address the gateway
+   prints: on the archived Heleket build that address,
+   `TLsjYrqXhWfZVpi4kjgdjVXXzqsXAnmi3V`, returned 558 incoming USDT transfers
+   from 103 distinct senders since 3 July 2026 (read 18 December 2026; e.g.
+   `5097ffd0…c6cb5` 40 USDT, `190b3935…40fe` 96 USDT, `6a8e9f80…e357` 98 USDT),
+   while the payout leg still had no published hash. Separate self-sends from real
+   payers the same way: 103 distinct senders, 16 in the last 20 transfers, the
+   address never among the senders, 0.12% retained — a sweeping processor record.
 10. Write the verdict with the evidence attached: what was claimed, what was
     observed, on what date, and what remains unverified. Completion criterion:
     every claim in step 1 carries either an observation or the word "unverified".
