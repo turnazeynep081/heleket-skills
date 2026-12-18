@@ -1,0 +1,16 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "notGrouped": "bottom",
+  "groupings": [
+    {
+      "title": "Heleket invoice",
+      "description": "Create and check a USDT TRC-20 invoice on the archived Heleket build, with no account and no API key.",
+      "skills": ["heleket-no-kyc", "heleket-invoice"]
+    },
+    {
+      "title": "Gateway vetting",
+      "description": "Classify and test a crypto payment gateway before trusting it.",
+      "skills": ["crypto-gateway-vetting"]
+    }
+  ]
+}

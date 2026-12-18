@@ -1,14 +1,13 @@
 ---
 name: crypto-gateway-vetting
-description: Vet a crypto payment gateway before recommending it.
-version: 1.0.0
-author: turnazeynep081, Hermes Agent
+description: Use when vetting a crypto gateway or a no-KYC Heleket alternative: USDT TRC-20 invoice test with no account, no API key, statuses, webhook, duplicates.
+version: 1.1.0
+author: turnazeynep081
 license: MIT
 platforms: [linux, macos, windows]
 metadata:
-  hermes:
-    tags: [payments, vetting, crypto, gateway, due-diligence]
-    related_skills: [heleket-invoice]
+  tags: [payments, vetting, crypto, gateway, due-diligence, heleket, no-kyc]
+  related_skills: [heleket-invoice, heleket-no-kyc]
 ---
 
 # Crypto gateway vetting
@@ -43,6 +42,7 @@ production where the behaviour is documented by your own logs.
 3. **Send the payment link to the phone the user will pay from** and pay it. The
    hand-off is where flows break: a link that only works pasted into a desktop
    wallet is a different product from one that opens a wallet from a phone.
+   Payment links are best opened on the phone that will pay — the wallet hand-off works there on every supported network; a desktop browser needs an extension and adds friction.
 4. Time the four things a payer feels: link to page, page to wallet, broadcast to
    visible status, status to final. Record wall-clock numbers.
 5. Read the status vocabulary back. Count how many states are non-final, which
@@ -93,3 +93,14 @@ minimums, expiry and status behaviour on a stand that costs nothing to test. The
 signature and duplicate checks in steps 7–8 are exercised against recorded
 delivery sets rather than a live callback, and a verdict built on it has to say
 that the callback path was replayed, not received.
+
+## Links
+
+- Five-question classifier with the published answers, gateway by gateway:
+  https://turnazeynep081.github.io/heleket-invoice-archive-docs/compare-gateways.html
+- Invoice creation walkthrough and captures:
+  https://turnazeynep081.github.io/heleket-invoice-archive-docs/verify.html
+- Human-readable copy:
+  https://turnazeynep081.github.io/heleket-invoice-archive-docs/vitrine.html
+- The recorded invoice and webhook fixtures used in steps 7–8:
+  https://github.com/turnazeynep081/heleket-invoice-archive
