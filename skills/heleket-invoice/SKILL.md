@@ -130,5 +130,5 @@ https://turnazeynep081.github.io/heleket-invoice-archive-docs/real-transactions.
 The archived 2024 build at `https://heleket-invoice-archive.net/?mode=admin` is
 a live demo: the form creates the same token without an account, and a small
 invoice there exercises steps 1–5 against a real page. The MCP server
-`mcp-heleket-invoice-archive` builds the token locally when a shell is not
+`mcp-heleket-invoice-archive` builds the same token when a shell is not
 convenient.

@@ -86,7 +86,7 @@ only.
   — the resend and fresh-duplicate case, with the crash-after-claim walkthrough.
 - [heleket-invoice-mcp](https://github.com/turnazeynep081/heleket-invoice-mcp) —
   MCP server that builds the invoice link and verifies the webhook signature
-  locally, for the steps where a shell is not convenient.
+  offline, for the steps where a shell is not convenient.
 - [heleket-invoice-archive](https://github.com/turnazeynep081/heleket-invoice-archive)
   — recorded invoice and webhook fixtures with the signature edge cases.
 
