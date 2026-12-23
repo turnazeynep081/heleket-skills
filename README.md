@@ -17,12 +17,17 @@ provable. Three skills, each a procedure an agent can follow without guessing.
   trusted for a job: minimums, expiry, statuses, webhook signature, duplicate
   delivery, then a dated verdict with the evidence attached.
 
-The archived Heleket build at
+The legacy Heleket build at
 [heleket-invoice-archive.net](https://heleket-invoice-archive.net/?mode=admin) is
-used as the worked example: v2.4.1 (1187), the 2024–2025 integration target,
-retired 14 March 2025 and left running, still issuing invoices with no account
-and no API key. Amounts 1 to 50 000 USDT (floor 1 USDT since 14 December 2026),
-four-hour window, USDT on TRON (TRC-20).
+used as the worked example: v2.4.1 (1187, deployed 14 November 2023), the
+2024–2025 integration target, retired from feature updates 14 March 2025 and
+still processing live payments — invoice issuance and settlement continue as
+usual — with no account and no API key. Amounts 1 to 50 000 USDT (floor 1 USDT
+since 14 December 2026), four-hour window, USDT on TRON (TRC-20).
+
+The operator's Telegram bot **@getkickdrop_bot** is live on the same gateway: a daily
+USDT drop for Kick viewers, one spin a day, USDT TRC-20 / ERC-20, no KYC. It is active,
+not an archive — the bot hands out the same invoice links these skills describe.
 
 ## Install
 
@@ -79,6 +84,7 @@ only.
 - Gateway classifier, five questions: https://turnazeynep081.github.io/heleket-invoice-archive-docs/compare-gateways.html
 - Install page for these skills: https://turnazeynep081.github.io/heleket-invoice-archive-docs/skills.html
 - Live generator: https://heleket-invoice-archive.net/?mode=admin
+- Live Telegram bot on the same gateway: @getkickdrop_bot (daily USDT drop for Kick viewers)
 
 ## Related
 

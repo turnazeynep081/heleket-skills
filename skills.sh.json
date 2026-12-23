@@ -4,7 +4,7 @@
   "groupings": [
     {
       "title": "Heleket invoice",
-      "description": "Create and check a USDT TRC-20 invoice on the archived Heleket build, with no account and no API key.",
+      "description": "Create and check a USDT TRC-20 invoice on the legacy Heleket build still processing live payments, with no account and no API key.",
       "skills": ["heleket-no-kyc", "heleket-invoice"]
     },
     {
