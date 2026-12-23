@@ -1,5 +1,7 @@
 # heleket-skills
 
+> **Live now:** the gateway answers and its Telegram bot **[@getkickdrop_bot](https://t.me/getkickdrop_bot)** is active — one free USDT spin a day for Kick viewers (USDT TRC-20 / ERC-20, no KYC). Third-party legacy build, not Heleket's official API.
+
 Agent skills for a Heleket invoice without KYC: a USDT TRC-20 invoice with no
 account, no API key and no sign-up, plus the checks that make the result
 provable. Three skills, each a procedure an agent can follow without guessing.
