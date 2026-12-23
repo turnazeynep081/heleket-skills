@@ -138,3 +138,5 @@ convenient.
 The operator's Telegram bot **@getkickdrop_bot** is live on the same gateway — a daily USDT drop
 for Kick viewers paid out through this instance (USDT TRC-20 / ERC-20, no KYC). It is active, not an
 archive: when a shell is not convenient, the bot is the shortest live demo of the flow.
+ How it differs from the form: the bot hands you a ready invoice link with a rolled amount
+(a drop) — the `?mode=admin` form is for minting a link of your own amount. Same gateway, same links.
