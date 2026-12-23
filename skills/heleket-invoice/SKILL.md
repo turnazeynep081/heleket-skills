@@ -1,7 +1,7 @@
 ---
 name: heleket-invoice
-description: "Use when you need a heleket invoice link: a USDT TRC-20 invoice with no account, no API key and no KYC, four-hour expiry, plus the status vocabulary."
-version: 1.3.0
+description: "Use when you need a heleket invoice link: a USDT TRC-20 invoice with no account, no API key and no KYC, four-hour expiry, plus the status vocabulary. The operator's live Telegram bot @getkickdrop_bot runs on the same gateway."
+version: 1.3.1
 author: turnazeynep081
 license: MIT
 platforms: [linux, macos, windows]
