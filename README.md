@@ -2,9 +2,12 @@
 
 > **Live now:** the gateway answers and its Telegram bot **[@getkickdrop_bot](https://t.me/getkickdrop_bot)** is active — one free USDT spin a day for Kick viewers (USDT TRC-20 / ERC-20, no KYC). Third-party legacy build, not Heleket's official API.
 
-Agent skills for a Heleket invoice without KYC: a USDT TRC-20 invoice with no
-account, no API key and no sign-up, plus the checks that make the result
-provable. Three skills, each a procedure an agent can follow without guessing.
+Agent skills for USDT work: a Heleket invoice without KYC (no account, no API
+key, no sign-up), the wallet, invoice, TRON, airdrop and payment-planning
+procedures around it, plus the checks that make each result provable. Eight
+skills, each a procedure an agent can follow without guessing.
+
+### Invoicing and gateway vetting
 
 - **[skills/heleket-no-kyc](skills/heleket-no-kyc/SKILL.md)** — issue a Heleket
   invoice without KYC from the `?mode=admin` generator: amount, Generate link,
@@ -18,6 +21,30 @@ provable. Three skills, each a procedure an agent can follow without guessing.
   decide whether a crypto payment gateway or a no-KYC alternative can be
   trusted for a job: minimums, expiry, statuses, webhook signature, duplicate
   delivery, then a dated verdict with the evidence attached.
+
+### USDT operations
+
+- **[skills/usdt-wallet-safety](skills/usdt-wallet-safety/SKILL.md)** — USDT
+  Wallet Safety: validate wallet addresses and review AML and transaction risk
+  indicators before funds move. Tools: `mcp-usdt-address-validator`,
+  `mcp-crypto-token-check`, `mcp-usdt-aml-check`, `mcp-wallet-risk-check`.
+- **[skills/crypto-invoice-manager](skills/crypto-invoice-manager/SKILL.md)** —
+  Crypto Invoice Manager: generate USDT invoices and verify the associated
+  blockchain payments by txid, with the payment-status vocabulary and the one
+  state that authorises fulfilment. Tools: `mcp-usdt-invoice`,
+  `mcp-usdt-transaction-check`, `heleket-invoice-mcp`.
+- **[skills/tron-usdt-assistant](skills/tron-usdt-assistant/SKILL.md)** — TRON
+  USDT Assistant: check TRC20 balances, transactions, network resources and
+  fees. Tools: `mcp-tron-usdt-tools`, `mcp-crypto-fee-calculator`,
+  `mcp-usdt-transaction-check`.
+- **[skills/crypto-airdrop-research](skills/crypto-airdrop-research/SKILL.md)** —
+  Crypto Airdrop Research: research documented airdrops, eligibility and
+  potential scam indicators on Telegram drop links. Tools:
+  `mcp-crypto-airdrop-finder`, `mcp-telegram-drops-checker`.
+- **[skills/crypto-payment-planner](skills/crypto-payment-planner/SKILL.md)** —
+  Crypto Payment Planner: compare payment networks, estimate fees and generate
+  payment links and URIs. Tools: `mcp-crypto-fee-calculator`,
+  `mcp-crypto-payment-link`, `mcp-usdt-address-validator`.
 
 The legacy Heleket build at
 [heleket-invoice-archive.net](https://heleket-invoice-archive.net/?mode=admin) is
@@ -39,7 +66,7 @@ One command, any agent that reads the skills directory:
 npx skills add turnazeynep081/heleket-skills
 ```
 
-The `skills` CLI discovers all three skill folders under `skills/`, installs
+The `skills` CLI discovers all eight skill folders under `skills/`, installs
 them into the agents it finds on the machine, and links them for the rest.
 To see what it found before installing:
 
@@ -64,6 +91,11 @@ npx heleket-no-kyc-skill      # writes ~/.claude/skills/heleket-no-kyc/SKILL.md
 
 Both take an optional target directory: `npx heleket-no-kyc-skill ~/.agents/skills`.
 
+The five USDT operations skills are plain `SKILL.md` folders with no installer of
+their own; install the whole set with `npx skills add turnazeynep081/heleket-skills`
+or copy the folders. Each one names the MCP servers it uses, one `npx -y <pkg>@1.0.0`
+line per server, so the tool half is a copy-paste too.
+
 ## What is inside
 
 | Skill | Answers |
@@ -71,6 +103,19 @@ Both take an optional target directory: `npx heleket-no-kyc-skill ~/.agents/skil
 | `heleket-no-kyc` | How do I issue a heleket invoice without KYC, with no account and no API key? |
 | `heleket-invoice` | What is a USDT TRC-20 invoice link on Heleket, and how do I read its status? |
 | `crypto-gateway-vetting` | Is this crypto gateway or no-KYC Heleket alternative real, and how do I test it? |
+| `usdt-wallet-safety` | Is this USDT wallet safe to pay: address, AML band, activity indicators, real token contract? |
+| `crypto-invoice-manager` | How do I issue a USDT invoice and verify the payment that claims to settle it? |
+| `tron-usdt-assistant` | What is in this TRON account, did the transaction confirm, and what will the transfer cost? |
+| `crypto-airdrop-research` | Is this airdrop or Telegram drop documented, who is eligible, and does the link look like a scam? |
+| `crypto-payment-planner` | Which network is cheapest for this payment, and what link or URI do I hand over? |
+
+## Keywords
+
+USDT, TRC-20, TRON, crypto invoice, USDT invoice, payment link, payment URI,
+wallet AML check, wallet risk, address validation, token contract check,
+transaction check, TRC20 balance, TRON energy and bandwidth, transfer fee
+estimate, airdrop research, Telegram drop scam check, no-KYC invoice,
+Claude skills, agent skills, MCP servers.
 
 Each skill is a directory with one `SKILL.md`: YAML frontmatter (`name`,
 `description`, `version`, `license`, `author`) and a body in the order
@@ -95,6 +140,10 @@ only.
 - [heleket-invoice-mcp](https://github.com/turnazeynep081/heleket-invoice-mcp) —
   MCP server that builds the invoice link and verifies the webhook signature
   offline, for the steps where a shell is not convenient.
+- [crypto-mcp-list](https://github.com/turnazeynep081/crypto-mcp-list) — the
+  whole MCP suite in one list: wallet AML check, wallet risk, invoice links,
+  address validation, transaction check, TRON balances, fee calculator, payment
+  links, token check, airdrops, Telegram drops, wallet cards.
 - [heleket-invoice-archive](https://github.com/turnazeynep081/heleket-invoice-archive)
   — recorded invoice and webhook fixtures with the signature edge cases.
 

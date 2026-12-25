@@ -11,6 +11,17 @@
       "title": "Gateway vetting",
       "description": "Classify and test a crypto payment gateway before trusting it.",
       "skills": ["crypto-gateway-vetting"]
+    },
+    {
+      "title": "USDT operations",
+      "description": "Wallet safety screens, invoice issuance and payment verification, TRON account and fee reads, airdrop research with scam checks, and payment planning across networks.",
+      "skills": [
+        "usdt-wallet-safety",
+        "crypto-invoice-manager",
+        "tron-usdt-assistant",
+        "crypto-airdrop-research",
+        "crypto-payment-planner"
+      ]
     }
   ]
 }
