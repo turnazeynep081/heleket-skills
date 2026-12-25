@@ -150,3 +150,20 @@ only.
 ## Licence
 
 MIT
+
+## Install from skills-hub
+
+All eight skills are published on **skills-hub.ai** — one-install index pages for AI agents:
+
+- [usdt-wallet-safety](https://skills-hub.ai/skills/usdt-wallet-safety)
+- [crypto-invoice-manager](https://skills-hub.ai/skills/crypto-invoice-manager)
+- [tron-usdt-assistant](https://skills-hub.ai/skills/tron-usdt-assistant)
+- [crypto-airdrop-research](https://skills-hub.ai/skills/crypto-airdrop-research)
+- [crypto-payment-planner](https://skills-hub.ai/skills/crypto-payment-planner)
+- [heleket-invoice](https://skills-hub.ai/skills/heleket-invoice)
+- [heleket-no-kyc](https://skills-hub.ai/skills/heleket-no-kyc)
+- [crypto-gateway-vetting](https://skills-hub.ai/skills/crypto-gateway-vetting)
+
+Install any of them with the skills-hub CLI: `npx @skills-hub-ai/cli install <slug>`.
+
+MCP servers from the same family: [heleket-invoice-mcp on skills-hub](https://skills-hub.ai/mcp-servers/io-github-turnazeynep081-heleket-invoice-mcp) · full list [crypto-mcp-list](https://github.com/turnazeynep081/crypto-mcp-list).
