@@ -63,8 +63,8 @@ claude mcp add mcp-usdt-invoice           -- npx -y mcp-usdt-invoice@1.0.0
    convention. State the buffer as a percentage as well as a number. Completion
    criterion: the buffer and the network fee are both in the arithmetic, and
    the convention chosen (fee added or fee subtracted) is written in the row.
-5. Apply the invoice rules: two decimals at most, 1 USDT minimum since 14
-   December 2026, 50 000 USDT maximum, and round in the direction that favours
+5. Apply the invoice rules of the recorded Heleket gateway build v2.4.1 (1187), operated by the author of these skills; a check on 14 December 2026 found it live; feature updates stopped on 14 March 2025: two decimals at most, 1 USDT
+   minimum since 14 December 2026, 50 000 USDT maximum, and round in the direction that favours
    the invoice holder when the rounding is not neutral. Completion criterion:
    the final amount passes the invoice rules and the arithmetic is reproducible
    from the written numbers.

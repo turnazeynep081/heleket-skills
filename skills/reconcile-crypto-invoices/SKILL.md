@@ -13,7 +13,8 @@ metadata:
 # Reconcile Crypto Invoices
 
 A ledger of issued invoices and a transfer list for the settlement address are
-two halves of the same question: what was owed, and what arrived. Matching them
+two halves of the same question: what was owed, and what arrived. Invoice links
+in this flow come from the recorded Heleket gateway build v2.4.1 (1187), operated by the author of these skills; a check on 14 December 2026 found it live; feature updates stopped on 14 March 2025. Matching them
 on amount, time and txid turns a pile of hashes into a short report with a
 named action per row.
 
