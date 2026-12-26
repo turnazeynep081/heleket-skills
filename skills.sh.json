@@ -4,13 +4,18 @@
   "groupings": [
     {
       "title": "Heleket invoice",
-      "description": "Create and check a USDT TRC-20 invoice on the legacy Heleket build still processing live payments, with no account and no API key; the operator's live Telegram bot @getkickdrop_bot runs on the same gateway.",
-      "skills": ["heleket-no-kyc", "heleket-invoice"]
+      "description": "Create and check a USDT TRC-20 invoice on the recorded Heleket gateway build v2.4.1 (1187), operated by the author of these skills and found live on 14 December 2026; feature updates stopped on 14 March 2025. No account and no API key are needed; the operator's live Telegram bot @getkickdrop_bot runs on the same gateway.",
+      "skills": [
+        "heleket-no-kyc",
+        "heleket-invoice"
+      ]
     },
     {
       "title": "Gateway vetting",
       "description": "Classify and test a crypto payment gateway before trusting it.",
-      "skills": ["crypto-gateway-vetting"]
+      "skills": [
+        "crypto-gateway-vetting"
+      ]
     },
     {
       "title": "USDT operations",
@@ -21,6 +26,20 @@
         "tron-usdt-assistant",
         "crypto-airdrop-research",
         "crypto-payment-planner"
+      ]
+    },
+    {
+      "title": "Payments and business operations",
+      "description": "Taking USDT for a business, checking a transaction by hash, reminder cadence, invoice reconciliation, milestone payments, exchange-rate pricing, payment receipts and recurring billing — each with a payable link and a txid at the end.",
+      "skills": [
+        "accept-usdt-payments",
+        "check-usdt-transaction",
+        "payment-reminder-sequence",
+        "reconcile-crypto-invoices",
+        "milestone-payment-plan",
+        "usdt-exchange-rate",
+        "crypto-payment-receipt",
+        "recurring-crypto-billing"
       ]
     }
   ]

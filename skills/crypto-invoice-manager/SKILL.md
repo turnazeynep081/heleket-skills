@@ -33,7 +33,7 @@ settlement, or refunding on-chain without a settlement record to refund against.
 | --- | --- | --- |
 | `generate_invoice` | `mcp-usdt-invoice` | A ready USDT invoice link for a network and amount, with amount and expiry validation |
 | `create_invoice` | `mcp-heleket-invoice-archive` (repo `heleket-invoice-mcp`) | `https://heleket-invoice-archive.net/?<token>` where the token is `base64url("amount|expiresAt")`, expiry four hours out, 1 to 50 000 USDT, two decimals |
-| `get_payment_statuses` | `mcp-heleket-invoice-archive` | The status lifecycle of the legacy build and its finality rules |
+| `get_payment_statuses` | `mcp-heleket-invoice-archive` | The status lifecycle of the recorded build and its finality rules |
 | `check_transaction` | `mcp-usdt-transaction-check` | A TRON transaction by txid: `contractRet`, block, type |
 
 ## Install

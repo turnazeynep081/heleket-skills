@@ -5,16 +5,30 @@
   },
   "metadata": {
     "description": "USDT operations skills: payments, invoices, wallet safety, Telegram giveaways and drops.",
-    "version": "1.0.0"
+    "version": "1.1.0"
   },
   "plugins": [
     {
       "name": "usdt-crypto-ops-toolkit",
       "source": "./",
-      "description": "The whole USDT operations stack in one plugin: wallet safety and AML checks, invoices and payment verification, TRON balances and fees, network routing, QR hand-off, no-KYC Heleket invoicing, Telegram giveaways, Kick viewer drops, claim flows, bot promotion and start= attribution.",
-      "version": "1.0.0",
+      "description": "The whole USDT operations stack in one plugin: wallet safety and AML checks, invoices and payment verification, TRON balances and fees, network routing, QR hand-off, no-KYC Heleket invoicing, Telegram giveaways, Kick viewer drops, claim flows, bot promotion, start= attribution, and the payments and business-ops side: accepting USDT, checking a transaction, reminders, reconciliation, milestones, exchange-rate pricing, receipts, recurring billing.",
+      "version": "1.1.0",
       "category": "finance",
-      "keywords": ["usdt", "payments", "invoice", "giveaway", "telegram", "no-kyc", "aml", "tron", "trc20"]
+      "keywords": [
+        "usdt",
+        "payments",
+        "invoice",
+        "giveaway",
+        "telegram",
+        "no-kyc",
+        "aml",
+        "tron",
+        "trc20",
+        "business-ops",
+        "reconciliation",
+        "receipt",
+        "recurring-billing"
+      ]
     }
   ]
 }

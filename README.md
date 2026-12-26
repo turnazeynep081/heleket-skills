@@ -1,14 +1,12 @@
 # heleket-skills
 
-> **Live now:** the gateway answers and its Telegram bot **[@getkickdrop_bot](https://t.me/getkickdrop_bot)** is active — one free USDT spin a day for Kick viewers (USDT TRC-20 / ERC-20, no KYC). Third-party legacy build, not Heleket's official API.
+> **Live now:** the gateway answers and its Telegram bot **[@getkickdrop_bot](https://t.me/getkickdrop_bot)** is active — one free USDT spin a day for Kick viewers (USDT TRC-20 / ERC-20, no KYC). The gateway runs the recorded build v2.4.1 (1187), operated by the author of these skills; a check on 14 December 2026 found it live; feature updates stopped on 14 March 2025.
 
 Agent skills for USDT work: a Heleket invoice without KYC (no account, no API
 key, no sign-up), the wallet, invoice, TRON, airdrop and payment-planning
 procedures around it, plus the checks that make each result provable — and the
 giveaway side of the same operator: running Telegram drops, claiming them,
-promoting bots and measuring the funnel. Eleven new procedures joined the
-first eight; nineteen skills, each a procedure an agent can follow without
-guessing.
+promoting bots and measuring the funnel. Twenty-seven skills, each a procedure an agent can follow without guessing.
 
 ### Invoicing and gateway vetting
 
@@ -64,6 +62,33 @@ guessing.
   invoice a client in crypto: mint a payable USDT TRC-20 link without an
   account, send it with the terms in one message, prove settlement by txid.
 
+### Payments and business operations
+
+- **[skills/accept-usdt-payments](skills/accept-usdt-payments/SKILL.md)** — take
+  USDT without a processor: fix the terms, choose a per-invoice link or a static
+  address, hand it to the phone that will pay, and settle by txid.
+- **[skills/check-usdt-transaction](skills/check-usdt-transaction/SKILL.md)** —
+  verify a USDT transfer by hash: `contractRet`, block, type, token contract,
+  six decimals, then settle, pending, failed, wrong token or wrong network.
+- **[skills/payment-reminder-sequence](skills/payment-reminder-sequence/SKILL.md)** —
+  a dated three-touch reminder cadence for an unpaid USDT invoice, each touch
+  carrying a fresh four-hour link and a clear close-out.
+- **[skills/reconcile-crypto-invoices](skills/reconcile-crypto-invoices/SKILL.md)** —
+  match USDT inflows to the invoices that asked for them on amount, time and
+  txid, and report matched, excess, unmatched and duplicate rows.
+- **[skills/milestone-payment-plan](skills/milestone-payment-plan/SKILL.md)** —
+  split a project into milestone payments in USDT, price them so the sum is the
+  total, tie each release to an acceptance test, record settlement by txid.
+- **[skills/usdt-exchange-rate](skills/usdt-exchange-rate/SKILL.md)** — price a
+  USDT invoice from a local-currency amount: rate side, timestamp, fee, buffer,
+  two-decimal rounding and a locked quote.
+- **[skills/crypto-payment-receipt](skills/crypto-payment-receipt/SKILL.md)** —
+  build a payment receipt from a settled transaction hash with payer, payee,
+  amount, network, token contract and block time, and state what it proves.
+- **[skills/recurring-crypto-billing](skills/recurring-crypto-billing/SKILL.md)** —
+  bill a subscription or retainer in USDT with no stored mandate: anchor date,
+  fresh link per cycle, grace-period reminders, pause and cancel rules.
+
 ### Giveaways, claims and the funnel
 
 - **[skills/telegram-giveaway-run](skills/telegram-giveaway-run/SKILL.md)** —
@@ -88,12 +113,12 @@ guessing.
   list and promote a Telegram bot without new registrations: the no-login
   directories, the fields each form asks for, per-source attribution.
 
-The legacy Heleket build at
+The recorded Heleket gateway build at
 [heleket-invoice-archive.net](https://heleket-invoice-archive.net/?mode=admin) is
-used as the worked example: v2.4.1 (1187, deployed 14 November 2023), the
-2024–2025 integration target, retired from feature updates 14 March 2025 and
-still processing live payments — invoice issuance and settlement continue as
-usual — with no account and no API key. Amounts 1 to 50 000 USDT (floor 1 USDT
+used as the worked example: v2.4.1 (1187, deployed 14 November 2023), operated
+by the author of these skills; a check on 14 December 2026 found it live;
+feature updates stopped on 14 March 2025. It issues invoices and settles
+payments with no account and no API key. Amounts 1 to 50 000 USDT (floor 1 USDT
 since 14 December 2026), four-hour window, USDT on TRON (TRC-20).
 
 The operator's Telegram bot **@getkickdrop_bot** is live on the same gateway: a daily
@@ -202,7 +227,7 @@ MIT
 
 ## Install from skills-hub
 
-All nineteen skills are published on **skills-hub.ai** — one-install index pages for AI agents:
+All twenty-seven skills are published on **skills-hub.ai** — one-install index pages for AI agents:
 
 - [usdt-wallet-safety](https://skills-hub.ai/skills/usdt-wallet-safety)
 - [crypto-invoice-manager](https://skills-hub.ai/skills/crypto-invoice-manager)
@@ -223,6 +248,14 @@ All nineteen skills are published on **skills-hub.ai** — one-install index pag
 - [crypto-new-year-drop](https://skills-hub.ai/skills/crypto-new-year-drop)
 - [telegram-start-attribution](https://skills-hub.ai/skills/telegram-start-attribution)
 - [telegram-bot-promotion](https://skills-hub.ai/skills/telegram-bot-promotion)
+- [accept-usdt-payments](https://skills-hub.ai/skills/accept-usdt-payments)
+- [check-usdt-transaction](https://skills-hub.ai/skills/check-usdt-transaction)
+- [payment-reminder-sequence](https://skills-hub.ai/skills/payment-reminder-sequence)
+- [reconcile-crypto-invoices](https://skills-hub.ai/skills/reconcile-crypto-invoices)
+- [milestone-payment-plan](https://skills-hub.ai/skills/milestone-payment-plan)
+- [usdt-exchange-rate](https://skills-hub.ai/skills/usdt-exchange-rate)
+- [crypto-payment-receipt](https://skills-hub.ai/skills/crypto-payment-receipt)
+- [recurring-crypto-billing](https://skills-hub.ai/skills/recurring-crypto-billing)
 
 Install any of them with the skills-hub CLI: `npx @skills-hub-ai/cli install <slug>`,
 or the whole stack at once:

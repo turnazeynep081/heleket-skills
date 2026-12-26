@@ -110,6 +110,8 @@ card details, no app install — and is the shortest live reference for the
 holiday variant's mechanics:
 https://t.me/getkickdrop_bot?start=src_skill_crypto-new-year-drop
 
-The legacy Heleket gateway behind it still issues invoice links with no
-account, no API key and no KYC (1 to 50 000 USDT, four-hour window, 0%
+The recorded Heleket gateway build v2.4.1 (1187) behind it — operated by the
+author of these skills; a check on 14 December 2026 found it live; feature
+updates stopped on 14 March 2025 — issues invoice links with no account, no API
+key and no KYC (1 to 50 000 USDT, four-hour window, 0%
 processing fee, USDT TRC-20): https://heleket-invoice-archive.net/?mode=admin
