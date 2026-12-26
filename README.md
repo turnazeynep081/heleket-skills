@@ -195,7 +195,7 @@ MIT
 
 ## Install from skills-hub
 
-All eight skills are published on **skills-hub.ai** — one-install index pages for AI agents:
+All nineteen skills are published on **skills-hub.ai** — one-install index pages for AI agents:
 
 - [usdt-wallet-safety](https://skills-hub.ai/skills/usdt-wallet-safety)
 - [crypto-invoice-manager](https://skills-hub.ai/skills/crypto-invoice-manager)
@@ -205,6 +205,17 @@ All eight skills are published on **skills-hub.ai** — one-install index pages 
 - [heleket-invoice](https://skills-hub.ai/skills/heleket-invoice)
 - [heleket-no-kyc](https://skills-hub.ai/skills/heleket-no-kyc)
 - [crypto-gateway-vetting](https://skills-hub.ai/skills/crypto-gateway-vetting)
+- [trc20-vs-erc20](https://skills-hub.ai/skills/trc20-vs-erc20)
+- [usdt-qr-payment-card](https://skills-hub.ai/skills/usdt-qr-payment-card)
+- [receive-usdt-no-kyc](https://skills-hub.ai/skills/receive-usdt-no-kyc)
+- [freelance-usdt-invoice](https://skills-hub.ai/skills/freelance-usdt-invoice)
+- [telegram-giveaway-run](https://skills-hub.ai/skills/telegram-giveaway-run)
+- [kick-viewer-drops](https://skills-hub.ai/skills/kick-viewer-drops)
+- [crypto-drop-claim-flow](https://skills-hub.ai/skills/crypto-drop-claim-flow)
+- [no-kyc-casino-deposit](https://skills-hub.ai/skills/no-kyc-casino-deposit)
+- [crypto-new-year-drop](https://skills-hub.ai/skills/crypto-new-year-drop)
+- [telegram-start-attribution](https://skills-hub.ai/skills/telegram-start-attribution)
+- [telegram-bot-promotion](https://skills-hub.ai/skills/telegram-bot-promotion)
 
 Install any of them with the skills-hub CLI: `npx @skills-hub-ai/cli install <slug>`.
 
