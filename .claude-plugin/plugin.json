@@ -1,0 +1,12 @@
+{
+  "name": "usdt-crypto-ops-toolkit",
+  "description": "USDT operations stack for AI agents: wallet safety and AML checks, USDT invoices and payment verification, TRON balances and fees, TRC-20 vs ERC-20 routing, QR payment hand-off, no-KYC Heleket invoicing, Telegram giveaways and Kick viewer drops, claim flows, bot promotion and start= attribution. Nineteen procedures an agent can follow without guessing.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Zeynep Turna"
+  },
+  "homepage": "https://skills-hub.ai/bundles/usdt-crypto-ops-toolkit",
+  "repository": "https://github.com/turnazeynep081/heleket-skills",
+  "keywords": ["usdt", "payments", "trc20", "invoice", "giveaway", "telegram", "no-kyc", "aml", "tron", "crypto"],
+  "category": "finance"
+}

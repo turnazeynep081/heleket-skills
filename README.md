@@ -108,6 +108,13 @@ One command, any agent that reads the skills directory:
 npx skills add turnazeynep081/heleket-skills
 ```
 
+The whole stack as a Claude Code plugin — one add, and the plugin's skills stay
+listed in every session:
+
+```bash
+/plugin marketplace add turnazeynep081/heleket-skills
+```
+
 The `skills` CLI discovers every skill folder under `skills/`, installs
 them into the agents it finds on the machine, and links them for the rest.
 To see what it found before installing:
@@ -217,6 +224,11 @@ All nineteen skills are published on **skills-hub.ai** — one-install index pag
 - [telegram-start-attribution](https://skills-hub.ai/skills/telegram-start-attribution)
 - [telegram-bot-promotion](https://skills-hub.ai/skills/telegram-bot-promotion)
 
-Install any of them with the skills-hub CLI: `npx @skills-hub-ai/cli install <slug>`.
+Install any of them with the skills-hub CLI: `npx @skills-hub-ai/cli install <slug>`,
+or the whole stack at once:
+
+```bash
+npx @skills-hub-ai/cli install-bundle usdt-crypto-ops-toolkit
+```
 
 MCP servers from the same family: [heleket-invoice-mcp on skills-hub](https://skills-hub.ai/mcp-servers/io-github-turnazeynep081-heleket-invoice-mcp) · full list [crypto-mcp-list](https://github.com/turnazeynep081/crypto-mcp-list).
