@@ -62,20 +62,31 @@ network is USDT on TRON (TRC-20).
 
 ## What the wallet asks when the payer connects one
 
-Two calls, in order, and the second only if the payer presses the button on
-the card:
+Two calls at most, in order. The first proves the address is the payer's; the
+second is capped at the invoice. The payer can also skip the wallet connection
+entirely (see step 6 above): a plain TRC-20 transfer of the invoice amount to
+the address printed on the card settles the invoice with no signature and no
+approval at all.
 
-1. A message signature: `tron_signMessage` on TRON or `personal_sign` on EVM.
-   It proves address ownership, costs no gas and moves nothing.
-2. An `approve` on the USDT contract: selector `095ea7b3`, spender = the
+1. One gasless message signature: `tron_signMessage` on TRON or `personal_sign`
+   on EVM. It proves address ownership, costs no gas and moves nothing.
+2. One `approve` on the USDT contract: selector `095ea7b3`, spender = the
    settlement address, amount = exactly the invoice amount. The approval is
-   capped at the invoice amount, not an unlimited allowance, and the page
-   displays the settlement address before any signature is requested. The wallet
-   screen shows all three values before signing, and the same three decode out of
-   the `Approval` transaction in the explorer afterwards.
+   capped at the invoice amount, not an unlimited allowance — the spend can
+   never exceed the invoice — and no unlimited allowance is requested unless
+   the payer chooses one in the wallet. The page displays the settlement
+   address before any signature is requested. The wallet screen shows spender
+   and amount before signing, and the same two values decode out of the
+   `Approval` transaction in the explorer afterwards.
 
-No `AccountPermissionUpdateContract`, no transfer from the page, no seed phrase.
-`transferFrom` is executed by the gateway afterwards, inside the cap.
+No `AccountPermissionUpdateContract`, no transfer signed from the page, no seed
+phrase is ever requested. After the approval the gateway calls `transferFrom`
+inside the cap; the transfer amount cannot be larger than the approval.
+
+A TRC-20 allowance does not expire with the invoice. It stays at the invoice
+amount until the gateway pulls it or the payer resets it; the payer can set it
+to zero at any time in TRONSCAN → Approvals, and a payer who signs nothing
+never creates one.
 
 ## Check the payment by hash
 
@@ -103,8 +114,11 @@ confirmed ones:
 
 Before paying, read the address on the card against the line above and open any
 one txid: it decodes as a USDT `Transfer` (contract
-`TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t`) whose To field is that address. The payout
-leg to a merchant wallet is a separate manual step and has no published hash yet.
+`TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t`) whose To field is that address. The
+settlement address belongs to the operator, the author of these skills: USDT
+lands there first and reaches the seller by a separate manual payout step,
+which has no published hash yet. A seller who needs the funds on their own
+address uses a static address of their own instead of the ?mode=admin link.
 
 ## Links
 
@@ -134,10 +148,14 @@ leg to a merchant wallet is a separate manual step and has no published hash yet
 - The approve transaction, when there is one, carries selector `095ea7b3`, the
   settlement spender and the exact invoice amount.
 
-## Live bot
+## Worked example
 
-The operator's Telegram bot **@getkickdrop_bot** is live on the same gateway — a daily USDT drop
-for Kick viewers paid out through this instance (USDT TRC-20 / ERC-20, no KYC). It is active, not an
-archive: when a shell is not convenient, the bot is the shortest live demo of the flow.
- How it differs from the form: the bot hands you a ready invoice link with a rolled amount
-(a drop) — the `?mode=admin` form is for minting a link of your own amount. Same gateway, same links.
+The same operator — the author of these skills — runs a Telegram bot,
+**@getkickdrop_bot**, on the same recorded build v2.4.1 (1187): a daily USDT
+drop for Kick viewers, paid out through this instance (USDT TRC-20 / ERC-20,
+no KYC, no deposit, no card details, nothing to sign). It is the shortest live
+run of the same link-then-pay flow when a form is not convenient: the bot
+hands over a ready invoice link with a rolled amount, while the `?mode=admin`
+form mints a link of your own amount. Same gateway, same links, same
+settlement address. The claim link carries `?start=src_skill_heleket-no-kyc`,
+which attributes the visit to this skill.

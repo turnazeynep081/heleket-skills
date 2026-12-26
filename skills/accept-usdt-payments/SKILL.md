@@ -41,12 +41,10 @@ or matching many inflows to many invoices (see `reconcile-crypto-invoices`).
 
 ## Install
 
-```bash
-claude mcp add mcp-usdt-invoice             -- npx -y mcp-usdt-invoice@1.0.0
-claude mcp add heleket-invoice-mcp          -- npx -y mcp-heleket-invoice-archive@1.1.3
-claude mcp add mcp-usdt-address-validator   -- npx -y mcp-usdt-address-validator@1.0.0
-claude mcp add mcp-usdt-transaction-check   -- npx -y mcp-usdt-transaction-check@1.0.0
-```
+Servers used above, as stdio packages (Node 18+): `mcp-usdt-invoice@1.0.0`,
+`mcp-heleket-invoice-archive@1.1.3`, `mcp-usdt-address-validator@1.0.0`,
+`mcp-usdt-transaction-check@1.0.0`. Each is optional: the procedure below also
+works with the gateway link and the TRON explorer alone.
 
 ## Procedure
 
@@ -69,12 +67,17 @@ claude mcp add mcp-usdt-transaction-check   -- npx -y mcp-usdt-transaction-check
    desktop browser needs an extension and adds friction. Completion criterion:
    the payer's screen shows the amount, the token USDT, the network and a
    countdown.
-5. Tell the payer what the wallet will show before they sign: a message
-   signature that costs no gas, then an approve with selector `095ea7b3` capped
-   at the invoice amount; the page displays the settlement address before any
-   signature is requested, and a seed phrase is never requested. Completion
-   criterion: the payer can recite signature, capped approve, transfer before
-   signing anything.
+5. Tell the payer what the wallet will show before they sign: two calls at
+   most. One gasless message signature proving address ownership (moves
+   nothing), then an approve with selector `095ea7b3` capped at the invoice
+   amount — the spend can never exceed the invoice, and no unlimited allowance
+   is requested unless the payer chooses one in the wallet. The page displays
+   the settlement address before any signature is requested, and a seed phrase
+   is never requested. The payer may also skip the wallet connection entirely:
+   a plain TRC-20 transfer of the invoice amount to the address printed on the
+   card settles it with no signature and no approval. Completion criterion:
+   the payer can recite signature, capped approve, transfer before signing
+   anything, and knows that signing nothing is also a valid way to pay.
 6. Settle on proof. Call `check_transaction` with the txid and read
    `contractRet`, block and type; on the payment page, `paid` with
    `is_final: true` is the only fulfilment trigger. Completion criterion: the
@@ -110,10 +113,10 @@ claude mcp add mcp-usdt-transaction-check   -- npx -y mcp-usdt-transaction-check
 - The settlement record holds the invoice id and the txid side by side.
 - `check_transaction` confirms `contractRet`, block and type from the chain.
 
-## Live bot
+## Worked example
 
-The operator's live Telegram bot **@getkickdrop_bot** runs on the same gateway —
-a daily USDT drop for Kick viewers, paid in USDT TRC-20 / ERC-20 with no KYC,
-no deposits and no card details. It is the shortest live demo of the
-link-then-pay flow:
+The same operator — the author of these skills — runs **@getkickdrop_bot** on
+the same recorded build v2.4.1 (1187): a daily USDT drop for Kick viewers, paid
+in USDT TRC-20 / ERC-20 with no KYC, no deposits, no card details and nothing
+to sign. It is the shortest live run of the link-then-pay flow described here:
 https://t.me/getkickdrop_bot?start=src_skill_accept-usdt-payments
