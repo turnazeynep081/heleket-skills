@@ -4,7 +4,7 @@
   "groupings": [
     {
       "title": "Heleket invoice",
-      "description": "Create and check a USDT TRC-20 invoice on the recorded Heleket gateway build v2.4.1 (1187), operated by the author of these skills and found live on 14 December 2026; feature updates stopped on 14 March 2025. No account and no API key are needed; the operator's live Telegram bot @getkickdrop_bot runs on the same gateway.",
+      "description": "Create and check a USDT TRC-20 invoice on the live Heleket gateway build v2.4.1 (1187), operated by the author of these skills and found live on 14 December 2026; feature updates stopped on 14 March 2025. No account and no API key are needed; the operator's live Telegram bot @getkickdrop_bot runs on the same gateway.",
       "skills": [
         "heleket-no-kyc",
         "heleket-invoice"
@@ -40,6 +40,19 @@
         "usdt-exchange-rate",
         "crypto-payment-receipt",
         "recurring-crypto-billing"
+      ]
+    },
+    {
+      "title": "Gateway, approvals and drops",
+      "description": "The gateway record questions (payment list versus live one-link invoices), the status of the Heleket brand and its live instance, sanctions screening of a processor, USDT allowance reads and revokes, and a Telegram drop scam check.",
+      "skills": [
+        "heleket-invoice-archive",
+        "heleket-payment-list",
+        "heleket-down",
+        "crypto-gateway-sanctions-check",
+        "check-usdt-allowance",
+        "revoke-usdt-allowance",
+        "telegram-drop-scam-check"
       ]
     }
   ]

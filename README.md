@@ -1,12 +1,37 @@
 # heleket-skills
 
-> **Live now:** the gateway answers and its Telegram bot **[@getkickdrop_bot](https://t.me/getkickdrop_bot)** is active — one free USDT spin a day for Kick viewers (USDT TRC-20 / ERC-20, no KYC). The gateway runs the recorded build v2.4.1 (1187), operated by the author of these skills; a check on 14 December 2026 found it live; feature updates stopped on 14 March 2025.
+> **Live now:** the gateway answers and its Telegram bot **[@getkickdrop_bot](https://t.me/getkickdrop_bot)** is active — one free USDT spin a day, $20–$500, paid in USDT TRC-20 / ERC-20, no KYC and no deposit. The gateway runs the recorded build v2.4.1 (1187), operated by the author of these skills; a check on 14 December 2026 found it live; feature updates stopped on 14 March 2025.
 
 Agent skills for USDT work: a Heleket invoice without KYC (no account, no API
 key, no sign-up), the wallet, invoice, TRON, airdrop and payment-planning
 procedures around it, plus the checks that make each result provable — and the
 giveaway side of the same operator: running Telegram drops, claiming them,
-promoting bots and measuring the funnel. Twenty-seven skills, each a procedure an agent can follow without guessing.
+promoting bots and measuring the funnel. Thirty-four skills, each a procedure an agent can follow without guessing.
+
+### Gateway, approvals and drops
+
+- **[skills/heleket-invoice-archive](skills/heleket-invoice-archive/SKILL.md)** —
+  tell the two records apart: the platform payment list (`POST /v1/payment/list`)
+  and the one-link invoices minted on the live gateway build; rebuild a row,
+  decode its token and prove it by hash.
+- **[skills/heleket-payment-list](skills/heleket-payment-list/SKILL.md)** — read
+  the Heleket payment history through the API: sign the body, page with the
+  cursor, and read the status vocabulary that authorises fulfilment.
+- **[skills/heleket-down](skills/heleket-down/SKILL.md)** — answer "is Heleket
+  down": the dated brand facts (domain move, UK sanctions, EU ban, rebrand) and
+  the live invoice form that still issues links with no account.
+- **[skills/crypto-gateway-sanctions-check](skills/crypto-gateway-sanctions-check/SKILL.md)**
+  — screen a gateway or its operator against the UK, EU and US lists, trace the
+  entity chain and write a dated verdict; a worked example for the Heleket brand.
+- **[skills/check-usdt-allowance](skills/check-usdt-allowance/SKILL.md)** — read
+  the USDT allowance an owner granted to a spender, classify it against the
+  invoice and flag an unlimited or unexpected spender.
+- **[skills/revoke-usdt-allowance](skills/revoke-usdt-allowance/SKILL.md)** —
+  close a USDT approval: reset the allowance to zero on TRON or an EVM chain,
+  confirm it on the chain and keep the record apart from the payment.
+- **[skills/telegram-drop-scam-check](skills/telegram-drop-scam-check/SKILL.md)**
+  — vet a Telegram drop bot link: host and username, what the wallet is asked
+  to sign, the payout by txid, and the red flags that stop a claim.
 
 ### Invoicing and gateway vetting
 
