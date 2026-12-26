@@ -4,8 +4,11 @@
 
 Agent skills for USDT work: a Heleket invoice without KYC (no account, no API
 key, no sign-up), the wallet, invoice, TRON, airdrop and payment-planning
-procedures around it, plus the checks that make each result provable. Eight
-skills, each a procedure an agent can follow without guessing.
+procedures around it, plus the checks that make each result provable — and the
+giveaway side of the same operator: running Telegram drops, claiming them,
+promoting bots and measuring the funnel. Eleven new procedures joined the
+first eight; nineteen skills, each a procedure an agent can follow without
+guessing.
 
 ### Invoicing and gateway vetting
 
@@ -46,6 +49,45 @@ skills, each a procedure an agent can follow without guessing.
   payment links and URIs. Tools: `mcp-crypto-fee-calculator`,
   `mcp-crypto-payment-link`, `mcp-usdt-address-validator`.
 
+### Networks, hand-off and receiving
+
+- **[skills/trc20-vs-erc20](skills/trc20-vs-erc20/SKILL.md)** — route a USDT
+  transfer on the right network: fee reality on TRC-20 and ERC-20, both
+  endpoints' address formats, and what a wrong-network send costs to recover.
+- **[skills/usdt-qr-payment-card](skills/usdt-qr-payment-card/SKILL.md)** —
+  hand a payment from one device to the phone that pays: wallet-compatible
+  URI, a scannable QR card, and the hand-off that survives an in-app browser.
+- **[skills/receive-usdt-no-kyc](skills/receive-usdt-no-kyc/SKILL.md)** —
+  receive USDT without KYC or registration: invoice link versus static
+  address versus exchange deposit, and what each route proves.
+- **[skills/freelance-usdt-invoice](skills/freelance-usdt-invoice/SKILL.md)** —
+  invoice a client in crypto: mint a payable USDT TRC-20 link without an
+  account, send it with the terms in one message, prove settlement by txid.
+
+### Giveaways, claims and the funnel
+
+- **[skills/telegram-giveaway-run](skills/telegram-giveaway-run/SKILL.md)** —
+  run a Telegram giveaway for a stream or community: prize model, cooldown,
+  claim window, anti-fraud hold, QR hand-off, `?start=` attribution.
+- **[skills/kick-viewer-drops](skills/kick-viewer-drops/SKILL.md)** — Kick
+  streamer drops: vet a drops bot, run the free spin, check the payout, and
+  run your own drop with the same shape.
+- **[skills/crypto-drop-claim-flow](skills/crypto-drop-claim-flow/SKILL.md)** —
+  walk a user through claiming a drop end to end: vet the bot, the free
+  action, the phone hand-off, the wallet step, arrival by txid.
+- **[skills/no-kyc-casino-deposit](skills/no-kyc-casino-deposit/SKILL.md)** —
+  vet a no-KYC casino deposit and withdrawal path: network and minimum, what
+  the wallet signs, approval caps, AML posture, withdrawal by txid.
+- **[skills/crypto-new-year-drop](skills/crypto-new-year-drop/SKILL.md)** — a
+  New Year / holiday crypto giveaway: prize calendar, midnight-spike claim
+  window, zero-ask copy, seasonal lookalike vetting.
+- **[skills/telegram-start-attribution](skills/telegram-start-attribution/SKILL.md)** —
+  measure a Telegram bot funnel by source: `?start=` code scheme, JSONL event
+  log, direct-vs-sourced daily roll-up, referral codes kept separate.
+- **[skills/telegram-bot-promotion](skills/telegram-bot-promotion/SKILL.md)** —
+  list and promote a Telegram bot without new registrations: the no-login
+  directories, the fields each form asks for, per-source attribution.
+
 The legacy Heleket build at
 [heleket-invoice-archive.net](https://heleket-invoice-archive.net/?mode=admin) is
 used as the worked example: v2.4.1 (1187, deployed 14 November 2023), the
@@ -66,7 +108,7 @@ One command, any agent that reads the skills directory:
 npx skills add turnazeynep081/heleket-skills
 ```
 
-The `skills` CLI discovers all eight skill folders under `skills/`, installs
+The `skills` CLI discovers every skill folder under `skills/`, installs
 them into the agents it finds on the machine, and links them for the rest.
 To see what it found before installing:
 
